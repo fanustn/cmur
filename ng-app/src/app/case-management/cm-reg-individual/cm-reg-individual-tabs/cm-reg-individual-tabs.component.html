@@ -1,0 +1,40 @@
+<div class="large-20 medium-10 columns content">
+    <fieldset class="border p-2">
+        <div class="large-24 medium-24 columns">
+            <div *ngIf="error" class="alert">{{error}}</div>
+            <div *ngIf="success" class="alert-success">{{success}}</div>
+            <h4 align="center">Case Manager Registration Details</h4>
+
+            <div class="form-group" style="text-align: right; width:100%">
+                <input type="button" (click)="searchCaseManagerRegistrationSearch()" class="btn btn-primary"
+                    style="vertical-align:top;" data-toggle="tooltip" data-placement="left"
+                    title="Search Case Manager Registration" value="Search Case Manager Registration" />
+            </div>
+            <div style="clear: both;"></div>
+
+            <nav type="pills">
+                <ng-container id="main1" title="Main">
+                    <ng-template ngbTabContent>
+                        <app-cm-reg-individual-main></app-cm-reg-individual-main>
+                    </ng-template>
+
+                </ng-container>
+
+                <ng-container id="certificatDetails" title="Certificate Details">
+                    <ng-template ngbTabContent>
+                        <app-cm-reg-individual-cert></app-cm-reg-individual-cert>
+                    </ng-template>
+                </ng-container>
+                
+                <ng-container id="annotations" title="Annotations">
+                    <ng-template ngbTabContent>
+                        <app-cm-annotations></app-cm-annotations>
+                    </ng-template>
+                </ng-container>
+
+
+                
+            </nav>
+        </div>
+    </fieldset>
+</div>

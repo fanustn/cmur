@@ -1,0 +1,44 @@
+package com.tn.gov.dao.casemanagement;
+
+import com.tn.gov.entity.cm.CMMediCarePrvrEntity;
+import com.tn.gov.entity.cm.CMTreatingFacilityEntity;
+import com.tn.gov.entity.cm.PortalFormLogEntity;
+import com.tn.gov.entity.cm.URAuthTreatingPhysicianEntity;
+import com.tn.gov.entity.cm.URClosureChiroDEntity;
+import com.tn.gov.entity.cm.URClosureChiroHEntity;
+import com.tn.gov.entity.cm.URClosureConcurrentDEntity;
+import com.tn.gov.entity.cm.URClosureConcurrentHEntity;
+import com.tn.gov.entity.cm.URClosureHEntity;
+import com.tn.gov.entity.cm.URClosurePreAdmissionDEntity;
+import com.tn.gov.entity.cm.URClosureRetroHEntity;
+import com.tn.gov.entity.cm.URClosureTreatmentEntity;
+import com.tn.gov.entity.cm.URPrvrRegistrationHEntity;
+import com.tn.gov.entity.cm.UrClosureAdjusterEntity;
+import com.tn.gov.entity.cm.UrClosurePhysicianTherDEntity;
+import com.tn.gov.entity.cm.UrClosurePhysicianTherHEntity;
+import com.tn.gov.entity.cm.UrClosureRetroDEntity;
+import com.tn.gov.entity.coverage.CarrierMasterEntity;
+import com.tn.gov.exception.ApplicationException;
+
+public interface UrCommonEntitiesDao {
+	URClosureHEntity urClosureHentitySaveOrUpdate(URClosureHEntity  urClosureHEntity ) throws ApplicationException;
+	URPrvrRegistrationHEntity urClosurePrvrRegistrationHSaveOrUpdate(URPrvrRegistrationHEntity  urPrvrRegistrationHEntity ) throws ApplicationException;
+	CMMediCarePrvrEntity urClosureMediCareProvSaveOrUpdate(CMMediCarePrvrEntity cmMediCarePrvrEntity)throws ApplicationException;
+	CMTreatingFacilityEntity urClosureTreatingFacilitySaveOrUpdate(CMTreatingFacilityEntity urClosureTreatmentFacltyEntity) throws ApplicationException;
+	URAuthTreatingPhysicianEntity urClosureAuthrTreatPhysEntySaveOrUpdate(	URAuthTreatingPhysicianEntity urAuthTreatingPhysicianEntity) throws ApplicationException;
+	PortalFormLogEntity urClosurePortalFormEntySaveOrUpdate(PortalFormLogEntity portalFormLogEntity)	 throws ApplicationException;
+	URClosurePreAdmissionDEntity urClosurePreAdmnDEntySaveOrUpdate(URClosurePreAdmissionDEntity portalFormLogEntity) throws ApplicationException;
+	URClosureConcurrentDEntity urClosureconcurrentDEntySaveOrUpdate(URClosureConcurrentDEntity urClosureConcurrentDEntity) throws ApplicationException;
+	UrClosureRetroDEntity urClosureRetroDEntitySaveOrUpdate(UrClosureRetroDEntity urClosureRetroDEntity) throws ApplicationException;
+	URClosureRetroHEntity urClosureRetroHEntitySaveOrUpdate(URClosureRetroHEntity urClosureRetroHEntity) throws ApplicationException;
+	URClosureChiroDEntity urClosureChiroDEntitySaveOrUpdate(URClosureChiroDEntity urClosureChiroDEntity) throws ApplicationException;
+	URClosureChiroHEntity urClosureChiroHEntitySaveOrUpdate(URClosureChiroHEntity urClosureChiroHEntity) throws ApplicationException;
+	UrClosurePhysicianTherHEntity urClosurePhysicianTherHEntitySaveOrUpdate (UrClosurePhysicianTherHEntity urClosurePhysicianTherHEntity) throws ApplicationException;
+	UrClosurePhysicianTherDEntity urClosurePhysicianTherDEntitySaveOrUpdate (UrClosurePhysicianTherDEntity urClosurePhysicianTherHEntity) throws ApplicationException;
+	URClosureTreatmentEntity urClosureTreatmentEntitySaveOrUpdate(URClosureTreatmentEntity urClosureTreatmentEntity) throws ApplicationException;
+	URClosureConcurrentHEntity urClosureconcurrentHEntySaveOrUpdate(URClosureConcurrentHEntity urClosureConcurrentHEntity) throws ApplicationException;
+	UrClosureAdjusterEntity urClosureAdjusterEntitySaveOrUpdate(UrClosureAdjusterEntity urClosureAdjusterEntity)throws ApplicationException;
+	CarrierMasterEntity urClosureCarrierEntitySaveOrUpdate(CarrierMasterEntity carrierMasterEntity)throws ApplicationException;
+	
+	
+}

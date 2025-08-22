@@ -1,0 +1,59 @@
+<div class="large-20 medium-10 columns content">
+	<br>
+	<fieldset class="border p-2">
+		<div *ngIf="error" class="alert">{{error}}</div>
+		<div *ngIf="success" class="alert-success">{{success}}</div>
+		<h4>Case Manager Provider Registration List</h4>
+
+		<div class="form-group" style="text-align: right;">
+			<input type="button" (click)="onSearch()" class="btn btn-primary"
+				style="vertical-align:top;" data-toggle="tooltip" data-placement="left"
+				title="Search Case Manager Provider Registration" value="Search Case Manager Provider Registration" />
+&nbsp;&nbsp;
+			<input type="button" (click)="onAdd()" class="btn btn-primary"
+				style="vertical-align:top;" data-toggle="tooltip" data-placement="left"
+				title="Add New Provider Registration" value="Add New Provider Registration" />
+		</div>
+
+
+		<table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" class="row-border hover">
+			<thead>
+				<tr>
+					<th>CM Provider Reg Id</th>
+					<th>Comp.Reg.No.</th>
+					<th>Comp.Reg Status</th>
+					<th>Company Name</th>
+					<th>Received Date</th>
+					<th>City</th>
+					<th>State</th>
+					<th>Source</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr *ngFor="let cmPrvReg of prvrRegList; let i = index" class="makeunderline">
+					<td><a [routerLink]="" (click)="onViewItem(cmPrvReg)" 
+					title="Click to View/Edit the Case Manager Provider Registration">{{ cmPrvReg.registrationID }}</a></td>
+					<td>{{ cmPrvReg.registrationNbr}}</td>
+					<td>{{ cmPrvReg.registerSTA }}</td>
+					<td>{{ cmPrvReg.providerCompanyName }}</td>
+					<td>{{ cmPrvReg.dateFormRecieved | date:'MM-dd-yyyy'}}</td>
+					<td>{{ cmPrvReg.city}}</td>
+					<td>{{ cmPrvReg.state}}</td>
+					<td></td>
+					
+				</tr>
+				<tr *ngIf="!prvrRegList || prvrRegList.length == 0">
+					<td colspan="8" class="no-data-available" style="text-align:right">No data!</td>
+				</tr>
+			</tbody>
+
+		</table>
+		<div class="form-group medium-2 pull right">
+			<i class="fa fa-file-excel-o" aria-hidden="true" style="font-size:200%;color:green;cursor: pointer;"
+				title="Export to Excel" ng-click="printClaimReportCSV()"></i>
+			&nbsp;&nbsp;
+			<i class="fa fa-file-pdf-o" aria-hidden="true" style="font-size:200%;color:red;cursor: pointer;"
+				title="Export to PDF" ng-click="printClaimReportPDF()"></i>
+		</div>
+	</fieldset>
+</div>

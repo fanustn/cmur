@@ -1,0 +1,17 @@
+<nav id="nav">
+    <div class="row pull right">
+        <div class="24 columns">
+            <div class="logo-small tn-logo">
+                <a [href]="'/' + TNAppName + '/index.html#/'" title="Go to Home"></a>
+            </div>
+            <div class="mobile-show icon-menu mobile-menu">Menu</div>
+            <ul class="inline-list nav-items">
+                <li>Welcome {{sharedService.currentUser.name}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</li>
+                <li><a [href]="'/' + TNAppName + '/index.html#/'" title="Go to Home">Home</a></li>
+                <li><a [href]="'/' + TNAppName + '/index.html#/adminresetpwd'" title="Reset the Password">Reset Password</a></li>
+                <li><a [href]="'/' + TNAppName + '/pdf/TnComp_ADMIN.pdf'" title="Go to Help" target="_blank">Help</a></li>
+                <li><a [href]="'/' + TNAppName + '/index.html#/login'" title="Logout the User">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,208 @@
+<div class="large-20 medium-10 columns content">
+
+	<br>
+	<fieldset class="border p-2">
+		<div class="large-24 medium-24 columns">
+			<div *ngIf="error" class="alert">{{error}}</div>
+			<div *ngIf="success" class="alert-success">{{success}}</div>
+			<h4 align="center">Case Manager Provider Registration</h4>
+			<br />
+
+			<div class="form-group" style="width:100%">
+				<form #mainForm="ngForm">
+					<div class="container">
+						<div class="row">
+							<div class="col-6">
+								<div class="form-group">
+									<div class="selectlabel">CM Provider Reg Id</div>
+									<input type="text" class="form-control" id="registrationID"
+										#registrationID="ngModel" name="registrationID"
+										[(ngModel)]="cmPrvrReg.registrationID" readonly />
+								</div>
+							</div>
+							<div class="col-6"></div>
+						</div>
+
+						<div class="row">
+							<div class="col-6">
+								<div class="form-group">
+									<div class="selectlabel">Comp.Reg.No.</div>
+									<input type="text" class="form-control" id="registrationNbr"
+										#registrationNbr="ngModel" name="registrationNbr"
+										[(ngModel)]="cmPrvrReg.registrationNbr" required />
+								</div>
+							</div>
+
+							<div class="col-6">
+								<div class="form-group">
+									<div class="selectlabel">Comp.Reg Status</div>
+
+									<select id="registerSTA" #registerSTA="ngModel" required
+										name="registerSTA" [(ngModel)]="cmPrvrReg.registerSTA">
+										<option value=""></option>
+										<option value="0">Active</option>
+										<option value="1">Inactive</option>
+										<option value="2">Revoked</option>
+										<option value="3">Pending</option>
+									</select>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-4">
+								<div class="form-group">
+									<div class="selectlabel">Company Name</div>
+									<select class="form-control" id="providerCompanyName" required
+										#providerCompanyName="ngModel" name="providerCompanyName"
+										[(ngModel)]="cmPrvrReg.providerCompanyName">
+										<option value=""></option>
+										<option value="AIHRS">AIHRS</option>
+										<option value="BAPTIST HEALTH SYSTEM">BAPTIST HEALTH
+											SYSTEM</option>
+										<option value="BROADSPIRE A CRAWFORD COMPANY">BROADSPIRE
+											A CRAWFORD COMPANY</option>
+										<option value="CRAWFORD SENTINEL">CRAWFORD SENTINEL</option>
+										<option value="MEDINSIGHTS">MEDINSIGHTS</option>
+										<option value="GENEX SERVICES">GENEX SERVICES</option>
+										<option value="HEARTLAND REHABILITATION SERVICES">HEARTLAND
+											REHABILITATION SERVICES</option>
+										<option value="INTRACORP">INTRACORP</option>
+										<option value="MEDWORKS">MEDWORKS</option>
+										<option value="CASE MANAGEMENT">CASE MANAGEMENT</option>
+										<option value="COVENTRY WORKERS COMP SERVICES">COVENTRY
+											WORKERS COMP SERVICES</option>
+										<option value="CORVEL">CORVEL</option>
+									</select>
+								</div>
+							</div>
+						</div>
+						<div class="row">
+							<div class="col-6">
+								<div class="form-group">
+									<div class="selectlabel">Company Address</div>
+									<input type="text" class="form-control" id="street1"
+										#street1="ngModel" name="street1"
+										[(ngModel)]="cmPrvrReg.street1" />
+								</div>
+							</div>
+
+							<div class="col-6">
+								<div class="form-group">
+									<div class="selectlabel">City</div>
+									<input type="text" class="form-control" id="city"
+										#city="ngModel" name="city" [(ngModel)]="cmPrvrReg.city" />
+								</div>
+							</div>
+
+						</div>
+
+						<div class="row">
+
+							<div class="col-4">
+								<div class="form-group">
+									<div class="selectlabel">State</div>
+									<select class="form-control medium-24" id="state" #state="ngModel" name="state"
+										[(ngModel)]="cmPrvrReg.state">
+										<option [value]=""></option>
+										<option *ngFor="let st of stateMasterList" [value]="st.stateCode">{{st.stateName}}</option>
+									</select>
+								</div>
+							</div>
+
+							<div class="col-4">
+								<div class="form-group">
+									<div class="selectlabel">Zip</div>
+									<input type="text" class="form-control" id="zip1"
+										#zip1="ngModel" name="zip1" [(ngModel)]="cmPrvrReg.zip1"
+										mask="99999" />
+								</div>
+							</div>
+
+							<div class="col-4">
+								<div class="form-group">
+									<div class="selectlabel">+4</div>
+									<input type="text" class="form-control" mask="9999" id="zip2"
+										#zip2="ngModel" name="zip2" [(ngModel)]="cmPrvrReg.zip2" />
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-6">
+								<div class="form-group">
+									<div class="selectlabel">Telephone number</div>
+									<input type="text" class="form-control" id="officePhoneNbr"
+										#officePhoneNbr="ngModel" name="officePhoneNbr"
+										[(ngModel)]="cmPrvrReg.officePhoneNbr" mask="9999999999" />
+								</div>
+							</div>
+
+							<div class="col-6">
+								<div class="form-group">
+									<div class="selectlabel">Fax Number</div>
+									<input type="text" class="form-control" id="faxNbr"
+										#faxNbr="ngModel" name="faxNbr" [(ngModel)]="cmPrvrReg.faxNbr"
+										mask="9999999999" />
+								</div>
+							</div>
+
+						</div>
+
+						<div class="row">
+							<div class="col-6">
+								<div class="form-group">
+									<div class="selectlabel">Email Id.</div>
+									<input type="text" class="form-control" id="email"
+										#email="ngModel" name="email" [(ngModel)]="cmPrvrReg.email" />
+								</div>
+							</div>
+							<div class="col-6">
+								<div class="form-group">
+									<div class="selectlabel">Signature Indicator</div>
+									<input type="checkbox" class="form-control" id="sigInd" required
+										#sigInd="ngModel" name="sigInd" [(ngModel)]="cmPrvrReg.sigInd" />
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-8">
+								<div class="form-group">
+									<div class="selectlabel">Comments</div>
+									<textarea class="form-control" id="cmnt" #cmnt="ngModel"
+										name="cmnt" [(ngModel)]="cmPrvrReg.cmnt"></textarea>
+								</div>
+							</div>
+						</div>
+
+						<div class="row">
+							<div class="col-6">
+								<div class="form-group right-inner-addon">
+									<div class="selectlabel">Date State Received</div>
+									<i class="icon-calendar-inv"></i> <input type="text"
+										class="form-control" name="dateFormRecieved"  required
+										id="dateFormRecieved" [(ngModel)]="cmPrvrReg.dateFormRecieved"
+										ngbDatepicker #dp="ngbDatepicker"
+										(click)="dp.toggle()" 
+										(dateSelect)="onDate($event)"/>
+								</div>
+							</div>
+							<div class="col-6"></div>
+						</div>
+					</div>
+
+					<div class="row">
+						<div class="col-12">
+							<button type="button" class="btn btn-primary"
+								(click)="formSubmit()">Save</button>
+							&nbsp;
+							<button type="button" class="btn btn-primary"
+								(click)="mainForm.reset()">Reset</button>
+						</div>
+					</div>
+				</form>
+			</div>
+		</div>
+	</fieldset>
+</div>

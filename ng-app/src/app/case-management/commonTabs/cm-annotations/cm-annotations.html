@@ -1,0 +1,97 @@
+<div class="large-20 medium-10 columns content">
+	<fieldset class="border p-2" *ngIf="!isAnnoteAdd">
+		<div *ngIf="error" class="alert">{{error}}</div>
+		<div *ngIf="success" class="alert-success">{{success}}</div>
+
+		<h4 class="center">Annotations List</h4>
+		<div class="form-group" style="text-align: right; width:100%">
+			<input type="button" (click)="addNewAnnotation()" class="btn btn-primary" style="vertical-align:top;"
+				data-toggle="tooltip" data-placement="left" title="Add New Annotation" value="Add New Annotation" />
+		</div>
+
+		<table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" class="row-border hover"> 
+		
+			<thead>
+				<tr>
+					<th>Created By</th>
+					<th>Created Date</th>
+					<th>Last Changed By</th>
+					<th>Last Changed Date</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr *ngFor="let ann of annotationList">
+					<td>{{ ann.createDate | date:'MM-dd-yyyy' }}</td>
+					<td>{{ ann.createdBy }}</td>
+					<td>{{ ann.changedDate | date:'MM-dd-yyyy' }}</td>
+					<td>{{ ann.changedBy }}</td>
+					<!-- <td>
+						<button type="button" class="btn btn-primary" (click)="updateAnnotation(ann)">Update</button>
+						<button type="button" class="btn btn-primary" (click)="saveeAnnotation(ann)">Save</button>
+					</td> -->
+				</tr>
+				<tr *ngIf="annotationList?.length == 0">
+					<td colspan="3" class="no-data-available" style="text-align:right">No data available!</td>
+				</tr>
+			</tbody>
+		</table>
+	</fieldset>
+
+	<form #annotationForm="ngForm" *ngIf="isAnnoteAdd">
+		<fieldset>
+			<div *ngIf="error" class="alert">{{error}}</div>
+			<div *ngIf="success" class="alert-success">{{success}}</div>
+			<h4 class="center">Add Annotations</h4>
+			<div class="form-group large-12 pull right">
+				<div class="form-group medium-12">
+					<div class="selectlabel">Type of note</div>
+					<select>
+						<option>General</option>
+						<option>Violation/Penalty</option>
+						<option>Complaint</option>
+					</select>
+				</div>
+
+				<div class="form-group medium-12">
+					<div class="selectlabel">Created By</div>
+					<input type="text" class="form-control" id="createdBy"   name="createdBy"
+						[(ngModel)]="annote.createdBy" tabindex="2">
+				</div>
+				<div class="form-group medium-12">
+					<div class="selectlabel">Last Changed By</div>
+					<input type="text" class="form-control" id="lastUpdatedByUserid" disabled
+						[(ngModel)]="annote.lastUpdatedByUserid" name="lastUpdatedByUserid" tabindex="3">
+				</div>
+			</div>
+			<div class="form-group right-inner-addon medium-7">
+				<div class="selectlabel">Created Date</div>
+				<i class="icon-calendar-inv"></i>
+				<input type="text" class="form-control" [(ngModel)]="formEntry.dateCreated" ngbDatepicker
+					#dateCreated="ngbDatepicker" (click)="dateCreated.toggle()">
+			</div>
+			<div class="form-group right-inner-addon medium-7">
+				<div class="selectlabel">Last Changed Date</div>
+				<i class="icon-calendar-inv"></i>
+				<input type="text" class="form-control" [(ngModel)]="formEntry.lastUpdatedDate" ngbDatepicker
+					#lastUpdatedDate="ngbDatepicker" (click)="lastUpdatedDate.toggle()">
+			</div>
+
+			<div class="form-group medium-18">
+				<div class="selectlabel">Redacted</div>
+				<input type="radio" ng-control="options" [value]="0" [class.selected]="annote.redacted == 0"
+					id="redacted" [(ngModel)]="annote.redacted" name="redacted">Yes&nbsp;
+				<input type="radio" ng-control="options" [value]="1" [class.selected]="annote.redacted == 1"
+					id="redacted" [(ngModel)]="annote.redacted" name="redacted">No&nbsp;
+			</div>
+
+			<div class="col-16">
+				<button type="submit" class="btn btn-primary" (click)="saveOrUpdate(annote)"
+					[disabled]="!annotationForm.form.valid">Save</button>&nbsp;
+				<button type="button" class="btn btn-primary" (click)="reset(annote);">Reset</button>&nbsp;
+				<button type="button" class="btn btn-primary" (click)="downloadAnnSummaryCSV()">Export</button>&nbsp;
+				<button type="button" class="btn btn-primary" (click)="downloadAnnSummaryPdf()">Print</button>&nbsp;
+			</div>
+		</fieldset>
+	</form>
+</div>

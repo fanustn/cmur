@@ -1,0 +1,175 @@
+package com.tn.gov.entity;
+
+import java.io.Serializable;
+import java.util.Date;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+import javax.persistence.Transient;
+
+@Entity(name="IAIABCSourceCategoryEntity")
+@Table(name="TNC_CLT_IAIABC_SOURCE_CAT")
+public class IAIABCSourceCategoryEntity implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+
+	@Id
+	//@GeneratedValue(strategy=GenerationType.SEQUENCE, generator="TNC_CLT_IAIABC_SOURCE_CAT_SEQ")
+	//@SequenceGenerator(name="TNC_CLT_IAIABC_SOURCE_CAT_SEQ", sequenceName="TNC_CLT_IAIABC_SOURCE_CAT_SEQ", allocationSize=1)
+	@Column(name = "IA_SRCE_CAT_ID", nullable = false)
+	private String iaSrceCatId;
+	
+	@Column(name = "IA_SRCE_CAT_DESC", nullable = false)
+	private String iaSrceCatDesc;
+		
+	@Column(name = "USERID", length = 10,updatable=false)
+	private String userId;
+
+	 
+	@Temporal(TemporalType.DATE)
+    @Column(name = "DTE_CRTE", nullable = false, updatable=false)
+    private Date createdDate;
+
+	@Column(name = "LAST_UPDT_BY", length = 10)
+	private String lastUpdatedBy;
+	
+    @Temporal(TemporalType.DATE)
+    @Column(name = "DTE_LAST_UPDT", nullable = false)
+    private Date lastUpdatedDate;
+
+	@Column(name = "CLOS_DTE")
+	private Date closeDate;
+
+	@Transient
+	private String action;
+
+	/**
+	 * @return the iaSrcCatId
+	 */
+	public String getIaSrceCatId() {
+		return iaSrceCatId;
+	}
+
+	/**
+	 * @param iaSrcCatId the iaSrcCatId to set
+	 */
+	public void setIaSrceCatId(String iaSrceCatId) {
+		this.iaSrceCatId = iaSrceCatId;
+	}
+
+	/**
+	 * @return the iaSrcCatDesc
+	 */
+	public String getIaSrceCatDesc() {
+		return iaSrceCatDesc;
+	}
+
+	/**
+	 * @param iaSrcCatDesc the iaSrcCatDesc to set
+	 */
+	public void setIaSrcCatDesc(String iaSrceCatDesc) {
+		this.iaSrceCatDesc = iaSrceCatDesc;
+	}
+
+	/**
+	 * @return the userId
+	 */
+	public String getUserId() {
+		return userId;
+	}
+
+	/**
+	 * @param userId the userId to set
+	 */
+	public void setUserId(String userId) {
+		this.userId = userId;
+	}
+
+	/**
+	 * @return the createdDate
+	 */
+	public Date getCreatedDate() {
+		return createdDate;
+	}
+
+	/**
+	 * @param createdDate the createdDate to set
+	 */
+	public void setCreatedDate(Date createdDate) {
+		this.createdDate = createdDate;
+	}
+
+	/**
+	 * @return the lastUpdatedBy
+	 */
+	public String getLastUpdatedBy() {
+		return lastUpdatedBy;
+	}
+
+	/**
+	 * @param lastUpdatedBy the lastUpdatedBy to set
+	 */
+	public void setLastUpdatedBy(String lastUpdatedBy) {
+		this.lastUpdatedBy = lastUpdatedBy;
+	}
+
+	/**
+	 * @return the lastUpdatedDate
+	 */
+	public Date getLastUpdatedDate() {
+		return lastUpdatedDate;
+	}
+
+	/**
+	 * @param lastUpdatedDate the lastUpdatedDate to set
+	 */
+	public void setLastUpdatedDate(Date lastUpdatedDate) {
+		this.lastUpdatedDate = lastUpdatedDate;
+	}
+
+	/**
+	 * @return the closeDate
+	 */
+	public Date getCloseDate() {
+		return closeDate;
+	}
+
+	/**
+	 * @param closeDate the closeDate to set
+	 */
+	public void setCloseDate(Date closeDate) {
+		this.closeDate = closeDate;
+	}
+
+	/**
+	 * @return the action
+	 */
+	public String getAction() {
+		return action;
+	}
+
+	/**
+	 * @param action the action to set
+	 */
+	public void setAction(String action) {
+		this.action = action;
+	}
+
+	/* (non-Javadoc)
+	 * @see java.lang.Object#toString()
+	 */
+	@Override
+	public String toString() {
+		return "IAIABCSourceCategoryEntity [iaSrceCatId=" + iaSrceCatId + ", iaSrceCatDesc=" + iaSrceCatDesc + ", userId="
+				+ userId + ", createdDate=" + createdDate + ", lastUpdatedBy=" + lastUpdatedBy + ", lastUpdatedDate="
+				+ lastUpdatedDate + ", closeDate=" + closeDate + ", action=" + action + "]";
+	}
+	
+	
+	
+	
+}

@@ -1,0 +1,64 @@
+<div class="large-20 medium-10 columns content">
+	<br>
+	<fieldset class="border p-2">
+		<div *ngIf="error" class="alert">{{error}}</div>
+		<div *ngIf="success" class="alert-success">{{success}}</div>
+		<h4>Case Manager Registration Worklist</h4>
+
+		<div class="form-group" style="text-align: right;">
+			<input type="button" (click)="searchCaseManagerRegistrationWorklist()" class="btn btn-primary"
+				style="vertical-align:top;" data-toggle="tooltip" data-placement="left"
+				title="Search Case Manager Registration Worklist" value="Search Case Manager Registration Worklist" />
+&nbsp;&nbsp;
+			<input type="button" (click)="addCaseManagementRegistrationWorklist()" class="btn btn-primary"
+				style="vertical-align:top;" data-toggle="tooltip" data-placement="left"
+				title="Add New Case Manager Registration Worklist" value="Add New Case Manager Registration Worklist" />
+		</div>
+
+
+		<table datatable [dtOptions]="dtOptions" [dtTrigger]="dtTrigger" class="row-border hover">
+			<thead>
+				<tr>
+					<th>Ind. Reg. Id</th>
+					<th>Name</th>
+					<th>Title</th>
+					<th>Ind. Reg. No.</th>
+					<th>Ind. Reg. Status</th>
+					<th>SSN</th>
+					<th>TN License No</th>
+					<th>License Status</th>
+					<th>Profession</th>
+					<th>Company Name</th>
+					<th>Received Date</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr *ngFor="let cmregistration of cmRegIndvList; let i = index" (click)="openCaseManagementRegistrationDetails(i)"
+					class="makeunderline">
+					<td>{{ cmregistration.cmindvrgstid}}</td>
+					<td>{{ cmregistration.indvlastnme }}, {{ cmregistration.indvfirstname }} {{ cmregistration.indvmidinit }}</td>
+					<td>{{ cmregistration.ttl}}</td>
+					<td>{{ cmregistration.rgstnbr}}</td>
+					<td>{{ cmregistration.rgststa }}</td>
+					<td>{{ cmregistration.ssn }}</td>
+					<td>{{ cmregistration.licnbr}}</td>
+					<td>{{ cmregistration.lictyp}}</td>
+					<td>{{ cmregistration.pro}}</td>
+					<td>{{ cmregistration.cmprvrconme}}</td>
+					<td>{{ cmregistration.dteformrcv | date:'MM-dd-yyyy'}}</td>
+				</tr>
+				<tr *ngIf="!cmRegIndvList || cmRegIndvList.length == 0">
+					<td colspan="11" class="no-data-available" >No data!</td>
+				</tr>
+			</tbody>
+
+		</table>
+		<!-- <div class="form-group medium-2 pull right">
+			<i class="fa fa-file-excel-o" aria-hidden="true" style="font-size:200%;color:green;cursor: pointer;"
+				title="Export to Excel" ng-click="printClaimReportCSV()"></i>
+			&nbsp;&nbsp;
+			<i class="fa fa-file-pdf-o" aria-hidden="true" style="font-size:200%;color:red;cursor: pointer;"
+				title="Export to PDF" ng-click="printClaimReportPDF()"></i>
+		</div> -->
+	</fieldset>
+</div>

@@ -1,0 +1,14 @@
+<div class="session-modal" *ngIf="isVisible">
+	<div class="session-modal-content">
+		<div class="session-modal-header">Session Timeout</div>
+		<div class="session-modal-body">
+			The session is going to expire in <span style="font-weight:bold">{{ countdown }}</span> seconds
+		</div>
+		
+		<div class="session-modal-actions">
+		<button (click)="extendSession()">Extend</button>
+		<button (click)="endSession()">Logout</button>
+		</div>
+	</div>
+</div>
+<!-- should replace line 2 <div class="session-modal" *ngIf="isVisible"> -->

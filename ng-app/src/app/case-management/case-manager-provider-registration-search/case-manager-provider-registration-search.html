@@ -1,0 +1,88 @@
+<div class="large-20 medium-10 columns content">
+
+	<br>
+	<fieldset class="border p-2">
+		<div class="large-24 medium-24 columns">
+			<div *ngIf="error" class="alert">{{error}}</div>
+			<div *ngIf="success" class="alert-success">{{success}}</div>
+			<h4 align="center">Case Manager Provider Registration Search</h4>
+			<br />
+
+			<div class="form-group" style="text-align: right; width:100%">
+				<input type="button"
+					(click)="addCaseManagementProviderRegistrationWorklist()"
+					class="btn btn-primary" style="vertical-align:top;"
+					data-toggle="tooltip" data-placement="left"
+					title="Add New Case Manager Provider Registration"
+					value="Add New Case Manager Provider Registration" />
+			</div>
+			<div style="clear: both;"></div>
+			<form #searchForm="ngForm">
+				<div class="form-group large-12 pull right">
+					<div class="form-group medium-12">
+						<div class="selectlabel">Comp.Reg Status</div>
+						<select id="registerSTA" #registerSTA="ngModel" name="registerSTA"
+							[(ngModel)]="cmPrvrReg.registerSTA">
+							<option value="0">Active</option>
+							<option value="1">Inactive</option>
+							<option value="2">Revoked</option>
+							<option value="3">Pending</option>
+						</select>
+					</div>
+					<div class="form-group medium-12">
+						<div class="selectlabel">City</div>
+						<input type="text" class="form-control" id="city" #city="ngModel"
+							name="city" [(ngModel)]="cmPrvrReg.city" />
+					</div>
+				</div>
+				<div class="form-group medium-7">
+					<div class="selectlabel">Comp.Reg.No.</div>
+					<input type="text" class="form-control" id="registrationNbr"
+						#registrationNbr="ngModel" name="registrationNbr"
+						[(ngModel)]="cmPrvrReg.registrationNbr" />
+				</div>
+				<div class="form-group medium-7">
+					<div class="selectlabel">Company Name</div>
+					<select class="form-control" id="providerCompanyName"
+						#providerCompanyName="ngModel" name="providerCompanyName"
+						[(ngModel)]="cmPrvrReg.providerCompanyName">
+						<option value="AIHRS">AIHRS</option>
+						<option value="BAPTIST HEALTH SYSTEM">BAPTIST HEALTH
+							SYSTEM</option>
+						<option value="BROADSPIRE A CRAWFORD COMPANY">BROADSPIRE
+							A CRAWFORD COMPANY</option>
+						<option value="CRAWFORD SENTINEL">CRAWFORD SENTINEL</option>
+						<option value="MEDINSIGHTS">MEDINSIGHTS</option>
+						<option value="GENEX SERVICES">GENEX SERVICES</option>
+						<option value="HEARTLAND REHABILITATION SERVICES">HEARTLAND
+							REHABILITATION SERVICES</option>
+						<option value="INTRACORP">INTRACORP</option>
+						<option value="MEDWORKS">MEDWORKS</option>
+						<option value="CASE MANAGEMENT">CASE MANAGEMENT</option>
+						<option value="COVENTRY WORKERS COMP SERVICES">COVENTRY
+							WORKERS COMP SERVICES</option>
+						<option value="CORVEL">CORVEL</option>
+					</select>
+
+				</div>
+				<div class="form-group medium-7">
+					<div class="selectlabel">State</div>
+					<select class="medium-24" id="state" #state="ngModel" name="state"
+						[(ngModel)]="cmPrvrReg.state">
+						<option [value]=""></option>
+						<option *ngFor="let st of stateMasterList" [value]="st.stateCode">{{st.stateName}}</option>
+					</select>
+				</div>
+				<div class="row">
+					<div class="col-8">
+						<button type="button" class="btn btn-primary"
+							(click)="searchCaseManagerProviderRegistrationSearch()">Search</button>
+						&nbsp;
+						<button type="button" class="btn btn-primary"
+							(click)="searchForm.reset(); clear();">Cancel</button>
+					</div>
+				</div>
+			</form>
+		</div>
+	</fieldset>
+</div>

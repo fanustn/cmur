@@ -1,0 +1,121 @@
+<div>
+	<div class="large-4 medium-2 columns">
+		<!-- Sidebar  -->
+		<nav id="nav">
+			<div class="sidebar-header">
+				<h5 class="border-red">TNComp</h5>
+			</div>
+			<ul class="block-list">
+
+				<li>
+					<!-- <button data-bs-toggle="collapse" aria-expanded="false" data-bs-target=#mastersSubmenu
+						class="dropdown-toggle btn btn-link" type="button">Masters</button>	 -->
+					<button data-bs-toggle="collapse" aria-expanded="false" data-bs-target=#mastersSubmenu
+						class="dropdown-toggle" type="button"
+						style="background: none; border:none; padding: 0; font: inherit; color: inherit;">Masters</button>
+							
+					<ul class="collapse list-unstyled" id="mastersSubmenu">
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./treating-facility-master-search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Treating
+								Facility</a><br /></li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./medi-care-prvr-search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Medical Care
+								Provider</a><br /></li>
+					</ul>
+				</li>
+				<li>
+					<button data-bs-toggle="collapse" aria-expanded="false" data-bs-target=#transactionSubmenu
+						class="dropdown-toggle" type="button"
+						style="background: none; border:none; padding: 0; font: inherit; color: inherit;">Transaction</button>
+					<!--  <li><span data-toggle="tooltip" data-placement="left" title="Case - Management">Case - Management</span> </li>-->
+				
+					<ul class="collapse list-unstyled" id="transactionSubmenu">
+						 <li class="nav-item"><a class="nav-link"
+								[routerLink]="['./case-manager-provider-registration-search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Case Manager
+								Provider Registration Worklist</a><br />
+						</li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./cm-reg-individual-search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Case Manager
+								Registrations Worklist</a><br />
+						</li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./cm-notification-worklist']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Case Management
+								Notification Worklist</a><br />
+						</li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./cmclosures/search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Case Management
+								Closure	Worklist</a><br />
+						</li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./utilization-review-provider-registration-search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">UR Provider
+								Registration Worklist</a><br />
+						</li>					
+						<li class="nav-item"><a class="nav-link"
+								[routerLink]="['./utilization-review-notification-search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Utilization
+								Review Notification Worklist</a><br />
+						</li>					
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./utilization-review-closures-search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Utilization Review
+								Closure Worklist</a><br />
+						</li>												
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./cm-reg-status-override-indv']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Case Manager
+								Status Override</a><br />
+						</li>						
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./cm-reg-status-override-prvr']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Case Manager
+								Provider Status Override</a><br />
+						</li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./ur-reg-status-override-prvr']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">UR Provider
+								Status Override</a><br />
+						</li>
+
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./xxxxx']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">New Access
+								Request Worklist</a><br />
+						</li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./xxxxx']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Approved Access
+								Request Worklist</a><br />
+						</li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./xxxxx']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Rejected Access
+								Request Worklist</a><br />
+						</li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./xxxxx']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">All Access
+								Request Worklist</a><br />
+						</li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./external-attachments-worklist']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">External
+								Attachments Worklist</a><br />
+						</li> 
+					</ul>
+				</li> 
+				<li>
+					<a href="#inquirySubmenu" data-toggle="collapse" aria-expanded="false"
+						class="dropdown-toggle">Inquiry</a>
+					<ul class="collapse list-unstyled" id="inquirySubmenu">
+						<!-- <li class="nav-item"><a class="nav-link"
+								[routerLink]="['../../inquiry/common-claims-hist-inquiry-search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">Claims History
+								Inquiry</a><br /></li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./cminquiry/search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']">CMUR
+								Inquiry</a><br /></li>
+						<li class="nav-item"><a class="nav-link" [routerLink]="['./cminquiry/codes-inq-search']"
+								[routerLinkActiveOptions]="{exact: true}" routerLinkActive="['active']"> IDC9 - IDC10 - CPT Codes
+								Inquiry</a><br /></li> -->
+					</ul>
+				</li>
+			</ul>
+		</nav>
+	</div>
+	<div>
+		<router-outlet></router-outlet>
+	</div>
+
+</div>
